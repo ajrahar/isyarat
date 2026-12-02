@@ -2,25 +2,41 @@
  * App.jsx — Root komponen
  * Mendefinisikan routing dan layout (navbar + konten).
  */
+import { useState } from "react";
 import { Routes, Route, NavLink } from "react-router-dom";
 import Home        from "./pages/Home";
 import Kamus       from "./pages/Kamus";
 import Penerjemah  from "./pages/Penerjemah";
 import Latihan     from "./pages/Latihan";
+import Alur        from "./pages/Alur";
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleMenu = () => setMenuOpen(!menuOpen);
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <>
       {/* ── Navbar ── */}
       <nav className="navbar">
         <div className="container navbar-inner">
-          <NavLink to="/" className="navbar-logo">
+          <NavLink to="/" className="navbar-logo" onClick={closeMenu}>
             Isyarat ID
           </NavLink>
 
-          <div className="navbar-links">
+          <button 
+            className="navbar-toggle" 
+            onClick={toggleMenu}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
+
+          <div className={`navbar-links ${menuOpen ? "open" : ""}`}>
             {[
               { to: "/",           label: "Beranda" },
+              { to: "/alur",       label: "Alur Kerja" },
               { to: "/kamus",      label: "Kamus"   },
               { to: "/penerjemah", label: "Terjemahkan" },
               { to: "/latihan",    label: "Latihan" },
@@ -32,6 +48,7 @@ export default function App() {
                 className={({ isActive }) =>
                   "nav-link" + (isActive ? " active" : "")
                 }
+                onClick={closeMenu}
               >
                 {label}
               </NavLink>
@@ -44,6 +61,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/"           element={<Home />}       />
+          <Route path="/alur"       element={<Alur />}       />
           <Route path="/kamus"      element={<Kamus />}      />
           <Route path="/penerjemah" element={<Penerjemah />} />
           <Route path="/latihan"    element={<Latihan />}    />
