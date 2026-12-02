@@ -4,9 +4,12 @@ data/
 # Python virtual environments
 ml/.venv/
 ml/.venv-export/
+ml/.venv-tfjs/
 ml/__pycache__/
 **/__pycache__/
 *.pyc
+*.pyc
+*/.venv*/
 
 # Artifacts ML (kecuali labels.json dan scaler_params.json)
 ml/artifacts/*.npz
