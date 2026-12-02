@@ -1,0 +1,26 @@
+# Dataset mentah — jangan di-commit (ukuran besar)
+data/
+
+# Python virtual environments
+ml/.venv/
+ml/.venv-export/
+ml/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Artifacts ML (kecuali labels.json dan scaler_params.json)
+ml/artifacts/*.npz
+ml/artifacts/*.png
+ml/artifacts/report.txt
+
+# Node
+web/node_modules/
+
+# Build output
+web/dist/
+
+# macOS
+.DS_Store
+
+# VS Code / Kiro
+.vscode/

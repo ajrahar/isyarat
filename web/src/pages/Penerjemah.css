@@ -1,0 +1,98 @@
+/* Penerjemah.css */
+.penerjemah-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+@media (max-width: 768px) {
+  .penerjemah-layout { grid-template-columns: 1fr; }
+}
+
+.penerjemah-cam {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Badge prediksi */
+.pred-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 70px;
+  padding: 1rem;
+}
+.pred-letter {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+}
+.pred-conf {
+  font-size: 1.1rem;
+  color: var(--success);
+  font-weight: 600;
+}
+.pred-waiting {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.add-btn { width: 100%; justify-content: center; padding: 0.75rem; }
+
+.auto-add-info {
+  text-align: center;
+  padding: 0.75rem;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.auto-add-info p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.cam-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Output kalimat */
+.penerjemah-output {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-height: 300px;
+}
+.output-title  { font-size: 1.1rem; font-weight: 700; color: var(--muted); }
+.output-text   { font-size: 2rem; font-weight: 800; letter-spacing: 0.15em; word-break: break-all; }
+.output-empty  { color: var(--muted); font-size: 0.95rem; flex: 1; }
+
+.output-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.output-chip {
+  background: rgba(56,189,248,0.1);
+  border: 1px solid rgba(56,189,248,0.3);
+  color: var(--accent);
+  border-radius: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.output-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
