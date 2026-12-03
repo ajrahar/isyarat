@@ -1,6 +1,9 @@
 # Dataset mentah — jangan di-commit (ukuran besar)
 data/
 
+# KECUALI: testing-data yang sudah di-copy ke web/public (untuk referensi gambar)
+# File-file di web/public/testing-data/ HARUS di-commit!
+
 # Python virtual environments
 ml/.venv/
 ml/.venv-export/

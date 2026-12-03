@@ -73,9 +73,11 @@ Open http://localhost:5173
 
 ```bash
 cd web
-npm run build
+npm run build  # Automatically copies testing images
 npm run preview  # Preview production build
 ```
+
+**Note:** The build process automatically copies reference images from `data/Testing data/` to `public/testing-data/` for the Dictionary and Practice pages. Make sure you have downloaded the dataset first (see [DATASET.md](DATASET.md)).
 
 ## 🌐 Deployment
 

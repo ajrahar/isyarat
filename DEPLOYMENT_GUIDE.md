@@ -8,7 +8,10 @@
 - ✅ `web/public/labels_kaggle.json`
 - ✅ `web/public/scaler_params_kaggle.json`
 - ✅ `web/public/hand_landmarker.task` (7.8MB MediaPipe)
+- ✅ `web/public/testing-data/` (reference images for Dictionary & Practice)
 - ✅ Documentation files (*.md)
+
+**Note:** Reference images in `testing-data/` are automatically copied from `data/Testing data/` during build. Make sure to download the dataset first.
 
 ### 2. Files to Exclude (.gitignore)
 - ✅ `data/` (1GB dataset - too large)
@@ -33,6 +36,14 @@
 ```bash
 cd /Users/macbookpro/Projects/Python/isyarat
 
+# Download dataset if not already (required for reference images)
+./setup_dataset.sh
+
+# Build web app (this will copy reference images automatically)
+cd web
+npm run build
+cd ..
+
 # Initialize git if not already
 git init
 
@@ -40,6 +51,7 @@ git init
 git add .
 
 # Check what will be committed (should NOT see data/ or .venv/)
+# but SHOULD see web/public/testing-data/*.png
 git status
 
 # Commit
