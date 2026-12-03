@@ -77,7 +77,7 @@ npm run build  # Automatically copies testing images
 npm run preview  # Preview production build
 ```
 
-**Note:** The build process automatically copies reference images from `data/Testing data/` to `public/testing-data/` for the Dictionary and Practice pages. Make sure you have downloaded the dataset first (see [DATASET.md](DATASET.md)).
+**Note:** Reference images for Dictionary and Practice pages are pre-committed in `web/public/testing-data/` (1.3MB, 52 files). The build script will use these committed files, so no dataset download is needed for deployment.
 
 ## 🌐 Deployment
 

@@ -11,7 +11,7 @@
 - ✅ `web/public/testing-data/` (reference images for Dictionary & Practice)
 - ✅ Documentation files (*.md)
 
-**Note:** Reference images in `testing-data/` are automatically copied from `data/Testing data/` during build. Make sure to download the dataset first.
+**Note:** Reference images in `testing-data/` are pre-committed in Git (1.3MB). No dataset download needed for deployment.
 
 ### 2. Files to Exclude (.gitignore)
 - ✅ `data/` (1GB dataset - too large)
@@ -36,10 +36,7 @@
 ```bash
 cd /Users/macbookpro/Projects/Python/isyarat
 
-# Download dataset if not already (required for reference images)
-./setup_dataset.sh
-
-# Build web app (this will copy reference images automatically)
+# Build web app to verify everything works
 cd web
 npm run build
 cd ..
@@ -50,8 +47,9 @@ git init
 # Add all files
 git add .
 
-# Check what will be committed (should NOT see data/ or .venv/)
-# but SHOULD see web/public/testing-data/*.png
+# Check what will be committed
+# SHOULD include: web/public/testing-data/*.png (52 files, 1.3MB)
+# Should NOT include: data/ or .venv/
 git status
 
 # Commit

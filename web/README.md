@@ -58,13 +58,21 @@ The Dictionary (Kamus) and Practice (Latihan) pages display reference images for
 
 ### Setup Process
 
-The build command automatically runs `setup-testing-data.sh` which:
-1. Checks if dataset exists in `../data/Testing data/`
-2. Creates `public/testing-data/` folder
-3. Copies all PNG files (A-09.png, A-10.png, B-09.png, etc.)
+The build command runs `setup-testing-data.sh` which:
+1. **Checks if images already exist** in `public/testing-data/` (52 files)
+2. If yes: Uses existing files ✅ (for CI/CD deployment)
+3. If no: Copies from `../data/Testing data/` (for local updates)
 4. Reports success with file count
 
-**Note:** You must download the dataset first using `../setup_dataset.sh` from the root directory.
+**For Deployment (Vercel/CI):**
+- Images are already committed in `public/testing-data/` ✅
+- No dataset download needed
+- Build will use committed files
+
+**For Local Updates:**
+- Download dataset: `cd .. && ./setup_dataset.sh`
+- Run script: `./setup-testing-data.sh`
+- Commit updated images if needed
 
 ## 🛠️ Build Process
 

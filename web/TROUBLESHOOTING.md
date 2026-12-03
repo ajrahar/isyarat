@@ -8,22 +8,24 @@
 - Browser console menampilkan error 404 untuk `/testing-data/*.png`
 
 ### Penyebab
-Gambar referensi belum di-copy dari dataset ke folder public.
+Gambar referensi tidak ada di `public/testing-data/` atau tidak ter-commit ke Git.
 
-### Solusi
+### Solusi (Deployment/Production)
 
-#### 1. Verifikasi Dataset Tersedia
+#### 1. Verifikasi Gambar Sudah Di-Commit
 
 ```bash
-# Cek apakah dataset sudah didownload
-ls ../data/"Testing data"/*.png
+# Cek apakah gambar sudah ada di public
+ls web/public/testing-data/*.png | wc -l
+# Harus ada 52 files
 ```
 
-Jika tidak ada file, download dataset dulu:
+Jika file tidak ada (sangat jarang terjadi), download dataset dan copy:
 ```bash
 cd ..
 ./setup_dataset.sh
 cd web
+./setup-testing-data.sh
 ```
 
 #### 2. Run Setup Script
@@ -79,6 +81,31 @@ Buka http://localhost:4173 dan cek:
 ---
 
 ## Masalah Lain
+
+### Vercel Build Error: Dataset Folder Not Found
+
+**Gejala:** Build di Vercel gagal dengan error:
+```
+❌ Folder /vercel/path0/data/Testing data tidak ditemukan!
+```
+
+**Penyebab:** Old version of setup script mencari dataset yang tidak ada di Vercel.
+
+**Solusi:**
+1. Pastikan menggunakan versi script terbaru (sudah check gambar yang ada dulu)
+2. Verifikasi gambar sudah di-commit:
+   ```bash
+   ls web/public/testing-data/*.png | wc -l  # Harus 52
+   ```
+3. Jika belum, commit gambar:
+   ```bash
+   git add web/public/testing-data/
+   git commit -m "Add reference images for deployment"
+   git push
+   ```
+4. Re-deploy di Vercel
+
+---
 
 ### Camera Tidak Berfungsi
 

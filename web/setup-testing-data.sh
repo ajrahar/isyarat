@@ -5,7 +5,8 @@
 # Salin gambar referensi dari data/Testing data ke public/testing-data
 # agar bisa diakses sebagai static assets di production build.
 #
-# Run ini sebelum 'npm run build' atau di CI/CD pipeline.
+# Script ini OPTIONAL - hanya dijalankan lokal untuk update gambar.
+# Untuk deployment, gambar sudah di-commit di public/testing-data/
 
 set -e
 
@@ -16,9 +17,25 @@ TARGET_DIR="$SCRIPT_DIR/public/testing-data"
 
 echo "🖼️  Menyalin gambar testing ke public/testing-data..."
 
+# Cek apakah gambar sudah ada (untuk deployment)
+if [ -d "$TARGET_DIR" ] && [ "$(ls -1 "$TARGET_DIR"/*.png 2>/dev/null | wc -l)" -ge 52 ]; then
+  echo "✅ Gambar sudah tersedia di $TARGET_DIR ($(ls -1 "$TARGET_DIR"/*.png 2>/dev/null | wc -l) files)"
+  exit 0
+fi
+
+# Jika source tidak ada (misal di Vercel), skip dengan warning
 if [ ! -d "$SOURCE_DIR" ]; then
-  echo "❌ Folder $SOURCE_DIR tidak ditemukan!"
-  echo "   Download dataset dulu: npm run download-dataset"
+  echo "⚠️  Folder $SOURCE_DIR tidak ditemukan!"
+  echo "   Jika ini di CI/CD, pastikan gambar sudah di-commit di public/testing-data/"
+  echo "   Jika lokal, download dataset dulu: cd .. && ./setup_dataset.sh"
+  
+  # Cek apakah ada gambar yang sudah di-commit
+  if [ -d "$TARGET_DIR" ] && [ "$(ls -1 "$TARGET_DIR"/*.png 2>/dev/null | wc -l)" -gt 0 ]; then
+    COUNT=$(ls -1 "$TARGET_DIR"/*.png 2>/dev/null | wc -l | tr -d ' ')
+    echo "✅ Menggunakan gambar yang sudah ada: $COUNT files"
+    exit 0
+  fi
+  
   exit 1
 fi
 
