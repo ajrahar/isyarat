@@ -1,8 +1,8 @@
 /* Kamus.css */
 .kamus-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
   margin-bottom: 2rem;
 }
 
@@ -10,34 +10,44 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.75rem 0.5rem;
-  border: 1px solid var(--border);
+  gap: 0.6rem;
+  padding: 1rem 0.75rem;
+  border: 2px solid var(--border);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.95);
   cursor: pointer;
-  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 .kamus-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+  border-color: var(--accent2);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(6, 182, 212, 0.4), 0 0 20px rgba(6, 182, 212, 0.2);
+  background: rgba(255, 255, 255, 1);
 }
 .kamus-card--active {
   border-color: var(--accent);
-  background: rgba(29,111,232,0.06);
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.5), 0 0 30px rgba(59, 130, 246, 0.3);
 }
 
 .kamus-letter {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 800;
-  color: var(--accent);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.25rem;
 }
 .kamus-img {
-  width: 60px;
-  height: 60px;
+  width: 80px;
+  height: 80px;
   object-fit: cover;
-  border-radius: 0.4rem;
-  background: var(--surface);
+  border-radius: 0.5rem;
+  background: #ffffff;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 /* Detail panel */
@@ -46,31 +56,41 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  max-width: 400px;
-  margin: 0 auto 3rem;
+  gap: 1.5rem;
+  max-width: 450px;
+  margin: 2rem auto 3rem;
   text-align: center;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid var(--border);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6), 0 0 40px rgba(59, 130, 246, 0.3);
 }
 .kamus-detail__close {
   align-self: flex-end;
-  font-size: 0.85rem;
-  padding: 0.3rem 0.7rem;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
 }
 .kamus-detail__letter {
   font-size: 5rem;
   font-weight: 900;
-  color: var(--accent);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.3));
 }
 .kamus-detail__img {
-  width: 220px;
-  height: 220px;
+  width: 280px;
+  height: 280px;
   object-fit: cover;
-  border-radius: 0.75rem;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border-radius: 1rem;
+  border: 3px solid rgba(59, 130, 246, 0.3);
+  background: #ffffff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.2);
 }
 .kamus-detail__hint {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
