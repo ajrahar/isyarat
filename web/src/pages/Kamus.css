@@ -1,8 +1,8 @@
 /* Kamus.css */
 .kamus-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.75rem;
   margin-bottom: 2rem;
 }
 
@@ -10,92 +10,85 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   padding: 1rem 0.75rem;
-  border: 2px solid var(--border);
+  background: var(--white);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(6, 182, 212, 0.15));
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(56, 189, 248, 0.2);
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
 }
+
 .kamus-card:hover {
-  border-color: rgba(56, 189, 248, 0.6);
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.5), 0 0 30px rgba(14, 165, 233, 0.3);
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.3), rgba(6, 182, 212, 0.25));
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: #93c5fd;
 }
+
 .kamus-card--active {
-  border-color: rgba(56, 189, 248, 0.8);
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(6, 182, 212, 0.3));
-  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.6), 0 0 40px rgba(14, 165, 233, 0.4);
+  border-color: #2185c5;
+  box-shadow: 0 0 0 3px rgba(33,133,197,0.2);
 }
 
 .kamus-letter {
   font-size: 1.75rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #f0f9ff 0%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 0.25rem;
-  filter: drop-shadow(0 2px 8px rgba(14, 165, 233, 0.6));
-}
-.kamus-img {
-  width: 80px;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 0.5rem;
-  background: #ffffff;
-  border: 2px solid rgba(14, 165, 233, 0.3);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  color: #1e3a5f;
 }
 
-/* Detail panel */
+.kamus-img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+}
+
+/* ── Detail panel ─────────────────────────────────────────────────────────── */
 .kamus-detail {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
-  max-width: 450px;
+  max-width: 420px;
   margin: 2rem auto 3rem;
   text-align: center;
   padding: 2rem;
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(6, 182, 212, 0.2));
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 2px solid rgba(56, 189, 248, 0.5);
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6), 0 0 50px rgba(14, 165, 233, 0.5);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  border-top: 4px solid #2185c5;
 }
+
 .kamus-detail__close {
   align-self: flex-end;
   font-size: 0.9rem;
-  padding: 0.5rem 1rem;
+  padding: 0.4rem 0.9rem;
 }
+
 .kamus-detail__letter {
   font-size: 5rem;
   font-weight: 900;
-  background: linear-gradient(135deg, #f0f9ff 0%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #1e3a5f;
   line-height: 1;
-  filter: drop-shadow(0 4px 16px rgba(14, 165, 233, 0.8));
 }
+
 .kamus-detail__img {
-  width: 280px;
-  height: 280px;
+  width: 260px;
+  height: 260px;
   object-fit: cover;
-  border-radius: 1rem;
-  border: 3px solid rgba(56, 189, 248, 0.6);
+  border-radius: 0.75rem;
   background: #ffffff;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 30px rgba(14, 165, 233, 0.4);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
 }
+
 .kamus-detail__hint {
-  color: #bae6fd;
+  color: var(--text-light);
   font-size: 0.95rem;
   line-height: 1.6;
 }
