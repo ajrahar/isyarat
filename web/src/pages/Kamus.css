@@ -14,31 +14,34 @@
   padding: 1rem 0.75rem;
   border: 2px solid var(--border);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.95);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(6, 182, 212, 0.15));
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(56, 189, 248, 0.2);
 }
 .kamus-card:hover {
-  border-color: var(--accent2);
+  border-color: rgba(56, 189, 248, 0.6);
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(6, 182, 212, 0.4), 0 0 20px rgba(6, 182, 212, 0.2);
-  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.5), 0 0 30px rgba(14, 165, 233, 0.3);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.3), rgba(6, 182, 212, 0.25));
 }
 .kamus-card--active {
-  border-color: var(--accent);
-  background: rgba(255, 255, 255, 1);
-  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.5), 0 0 30px rgba(59, 130, 246, 0.3);
+  border-color: rgba(56, 189, 248, 0.8);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(6, 182, 212, 0.3));
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.6), 0 0 40px rgba(14, 165, 233, 0.4);
 }
 
 .kamus-letter {
   font-size: 1.75rem;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  background: linear-gradient(135deg, #f0f9ff 0%, #38bdf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   margin-bottom: 0.25rem;
+  filter: drop-shadow(0 2px 8px rgba(14, 165, 233, 0.6));
 }
 .kamus-img {
   width: 80px;
@@ -46,8 +49,8 @@
   object-fit: cover;
   border-radius: 0.5rem;
   background: #ffffff;
-  border: 2px solid rgba(0, 0, 0, 0.1);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(14, 165, 233, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 /* Detail panel */
@@ -61,9 +64,11 @@
   margin: 2rem auto 3rem;
   text-align: center;
   padding: 2rem;
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid var(--border);
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6), 0 0 40px rgba(59, 130, 246, 0.3);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(6, 182, 212, 0.2));
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 2px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6), 0 0 50px rgba(14, 165, 233, 0.5);
 }
 .kamus-detail__close {
   align-self: flex-end;
@@ -73,24 +78,24 @@
 .kamus-detail__letter {
   font-size: 5rem;
   font-weight: 900;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  background: linear-gradient(135deg, #f0f9ff 0%, #38bdf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   line-height: 1;
-  filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.3));
+  filter: drop-shadow(0 4px 16px rgba(14, 165, 233, 0.8));
 }
 .kamus-detail__img {
   width: 280px;
   height: 280px;
   object-fit: cover;
   border-radius: 1rem;
-  border: 3px solid rgba(59, 130, 246, 0.3);
+  border: 3px solid rgba(56, 189, 248, 0.6);
   background: #ffffff;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 30px rgba(14, 165, 233, 0.4);
 }
 .kamus-detail__hint {
-  color: var(--muted);
+  color: #bae6fd;
   font-size: 0.95rem;
   line-height: 1.6;
 }
